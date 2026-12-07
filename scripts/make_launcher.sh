@@ -47,7 +47,7 @@ echo "=== gateway start \$(date) on port \$port ==="
 
 # app/main.py reads .env itself, so nothing needs sourcing here.
 
-exec "\$root_dir/.venv/bin/uvicorn" app.main:app --app-dir "\$root_dir" --host 0.0.0.0 --port "\$port"
+exec "\$root_dir/.venv/bin/uvicorn" app.main:app --app-dir "\$root_dir" --host "\${APP_HOST:-127.0.0.1}" --port "\$port"
 RUNNER
 
 chmod +x "$app_dir/Contents/MacOS/run"

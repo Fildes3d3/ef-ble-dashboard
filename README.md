@@ -116,13 +116,13 @@ zero through it, and nothing backfills a period nobody observed.
 No launcher is needed:
 
 ```sh
-.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8080
+.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8080   # APP_HOST/--host 0.0.0.0 only on a trusted network, ideally behind HTTPS or Tailscale
 ```
 
 The app reads `.env` itself on startup, so sourcing it first is optional.
 Real environment variables always win over the file.
 
-Open `http://localhost:8080` on the gateway, or `http://<gateway-lan-address>:8080` from a device on the same van Wi-Fi. Set `APP_COOKIE_SECURE=true` only after placing it behind HTTPS (for example, Caddy or Nginx with a trusted certificate).
+Open `http://localhost:8080` on the gateway. It listens on localhost only by default, because the login and the port switches travel over plain HTTP: to reach it from a phone, use Tailscale or put it behind HTTPS rather than binding `0.0.0.0` on shared Wi-Fi (`APP_HOST=0.0.0.0` in the launcher environment if you must). Set `APP_COOKIE_SECURE=true` only after placing it behind HTTPS (for example, Caddy or Nginx with a trusted certificate).
 
 ## Devices
 
